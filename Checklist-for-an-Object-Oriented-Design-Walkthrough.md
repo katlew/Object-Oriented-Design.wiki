@@ -46,4 +46,8 @@
 
 1. If the design exploits multiple inheritance, do the inherited class invariants conflict in any way in the inheriting subclass? Do any inherited names clash? Is the principle of closed behavior respected by all superclasses, or handled by the subclass? Is type conformance between superclasses and subclass obeyed (with the possible exception of abstract superclasses, such as mix-in classes)?
 
-1. 
+1. If message forwarding is used, is it appropriate? Or would inheritance yield a more efficient or maintainable class re-use structure?
+
+1. Does any operation used by the class (or defined on the class) have a ragged SOP? If so, should other classes be extended to include that operation or should the operation be defined and implemented higher int he class hierarchy in order to give the operation a complete COP?
+
+1. For each operation exploiting polymorphism, does the SOP of the variable (pointing to the target object) lie within the SOP of the operation?
