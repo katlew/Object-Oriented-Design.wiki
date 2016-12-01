@@ -33,3 +33,17 @@
 1. If the class inherits from a superclass, does its type conform to the type of its superclass? That is, is its invariant at least as strong as its superclass'? For each of its operations, does the operation have the same formal signature as the corresponding operation in the superclass and does the operation obey the principles of contravariance and covariance? If the answer to any of these questions is "No", then why not? Is that reason documented?
 
 1. If the class inherits from a superclass, is the principle of closed behavior followed? That is, do all operations of the superclass respect the class invariant of the subclass? If not, then what countermeasures has the designer of the subclass taken?
+
+1. Does the class inherit any features of a superclass that should be private to the superclass? (In some languages, all features of a superclass are visible to a subclass.) If so, why? If so, what configuration-management practices will ensure that a change to the superclass' internal design will be reflected in the subclass?
+
+1. (This question is especially germane if the above question yielded a "Yes.") Does the subclass really capture a more specialized version of the concept that the superclass captures? In other words, does the subclass pass the _**is a**_ test? If not, why not?
+
+1. (This question is especially germane if the above question yielded a "No" or if the subclass cancels several inherited operations through overriding.) Is inheritance appropriate? Or would message forwarding (from the subclass to the superclass) yield a sounder class-reuse structure?
+
+1. Is any part of the class hierarchy (superclass/subclass inheritance structure) too deep? ("Too deep" is obviously subjective, but five or more levels beneath a root class should trigger a warning.) If so, should message forwarding, rather than inheritance, be used anywhere in the hierarchy?
+
+1. Do subclasses of a common superclass contain similar or identical features that should be moved to the superclass?
+
+1. If the design exploits multiple inheritance, do the inherited class invariants conflict in any way in the inheriting subclass? Do any inherited names clash? Is the principle of closed behavior respected by all superclasses, or handled by the subclass? Is type conformance between superclasses and subclass obeyed (with the possible exception of abstract superclasses, such as mix-in classes)?
+
+1. 
