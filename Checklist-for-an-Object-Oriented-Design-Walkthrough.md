@@ -23,3 +23,13 @@
 1. Does the class have mixed-instance, mixed-domain, or mixed-role cohesion? If so, why?
 
 1. Is any part of the class' design dependent on a coding language or operation environment? If so, can that part be factored out? If not, is the dependence documented?
+
+1. Is the class' invariant documented?
+
+1. Is the class' invariant so complex that it suggests another set of core representational variables would be a better basis for the internal class design?
+
+1. Does each of the class' operations have a documented pre-condition and post-condition?
+
+1. If the class inherits from a superclass, does its type conform to the type of its superclass? That is, is its invariant at least as strong as its superclass'? For each of its operations, does the operation have the same formal signature as the corresponding operation in the superclass and does the operation obey the principles of contravariance and covariance? If the answer to any of these questions is "No", then why not? Is that reason documented?
+
+1. If the class inherits from a superclass, is the principle of closed behavior followed? That is, do all operations of the superclass respect the class invariant of the subclass? If not, then what countermeasures has the designer of the subclass taken?
